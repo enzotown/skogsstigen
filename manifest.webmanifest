@@ -1,0 +1,14 @@
+{
+  "name": "Skogsstigen — hoppa och bygg en koja",
+  "short_name": "Skogsstigen",
+  "description": "Gå längs skogsstigen med Kotten, hoppa och samla pinnar och stenar till en koja. Spel för barn 4–7 år.",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#a9dcd8",
+  "theme_color": "#a9dcd8",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
