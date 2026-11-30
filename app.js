@@ -702,8 +702,8 @@ function drawChip(x, y, typ, have, need) {
 }
 function drawHUD() {
   const y = L.hudY;
-  drawChip(12, y, 'pinne', G.inv.pinne, MAAL.pinne);
-  drawChip(12 + 116 * U, y, 'sten', G.inv.sten, MAAL.sten);
+  drawChip(80, y, 'pinne', G.inv.pinne, MAAL.pinne);
+  drawChip(80 + 116 * U, y, 'sten', G.inv.sten, MAAL.sten);
   if (G.total > 0) {
     const x = W - 30 * U, yy = y + 28 * U;
     star(x, yy, 15 * U, COL.star, COL.starD);
