@@ -44,6 +44,11 @@ const G = {
   wave: 0
 };
 
+/* Skolappars kodsnutt: rapportera omgångar */
+function skolStart() { try { window.skolappar?.event('round_start'); } catch (e) {} }
+function skolKlar(pct) { try { window.skolappar?.event('round_done', Math.max(0, Math.min(100, Math.round(pct)))); } catch (e) {} }
+function skolNiva(n) { try { window.skolappar?.event('level', Math.max(1, Math.min(50, Math.round(n)))); } catch (e) {} }
+
 /* ---------------- små hjälpmedel ---------------- */
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 function hash(n) { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
@@ -304,6 +309,7 @@ function update(dt) {
       G.screen = 'klar';
       G.stars = 3;
       G.total += 1;
+      skolKlar((G.inv.pinne + G.inv.sten) / (MAAL.pinne + MAAL.sten) * 100);
       try { localStorage.setItem('skogsstigen-kojor', String(G.total)); } catch (e) { }
     }
   } else if (G.screen === 'klar') {
@@ -841,6 +847,7 @@ cv.addEventListener('pointerup', () => { G.jumpHeld = false; }, { passive: true 
 cv.addEventListener('pointercancel', () => { G.jumpHeld = false; }, { passive: true });
 
 function startSpel(första) {
+  skolStart();
   audio();
   sfx.star();
   start();
