@@ -157,6 +157,8 @@ function layout() {
   L.playY = H * (H > W ? 0.62 : 0.64);
   L.againX = W * 0.16;
   L.againY = H * 0.70;
+  /* telefon på höjden: Kotten står där, så knappen hamnar i mitten under texten */
+  if (H > W && W < 600) { L.againX = W * 0.5; L.againY = H * 0.47; }
   L.hudY = 12;
 }
 
